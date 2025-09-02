@@ -1,0 +1,222 @@
+{
+    "projects": {
+        "description": [
+            "projects collection",
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the project"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "alfa-numerical unique id for the lead"
+            }
+        ]
+    },
+    "trees": {
+        "description": [
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the tree"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "name of the tree"
+            },
+            {
+                "name": "project",
+                "type": "ObjectId",
+                "description": "reference to projects collection"
+            }
+        ]
+    },
+    "entities": {
+        "description": [
+            "This collection stores the entities of a project",
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the entity"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "name of the entity"
+            },
+            {
+                "name": "project",
+                "type": "ObjectId",
+                "description": "reference to projects collection"
+            },
+            {
+                "name": "tree",
+                "type": "ObjectId",
+                "description": "reference to trees collection"
+            }
+        ]
+    },
+    "superlocations": {
+        "description": [
+            "superlocations collection. A entity is divided into superlocations",
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the superlocation"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "name of the superlocation"
+            },
+            {
+                "name": "tree",
+                "type": "ObjectId",
+                "description": "reference to trees collection"
+            },
+            {
+                "name": "entity",
+                "type": "ObjectId",
+                "description": "reference to entities collection"
+            }
+        ]
+    },
+    "locations": {
+        "description": [
+            "locations collection. A superlocation is divided into locations",
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the location"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "name of the location"
+            },
+            {
+                "name": "project",
+                "type": "ObjectId",
+                "description": "reference to projects collection"
+            },
+            {
+                "name": "tree",
+                "type": "ObjectId",
+                "description": "reference to trees collection"
+            },
+            {
+                "name": "entity",
+                "type": "ObjectId",
+                "description": "reference to entities collection"
+            },
+            {
+                "name": "superlocation",
+                "type": "ObjectId",
+                "description": "reference to superlocations collection"
+            }
+        ]
+    },
+    "activities": {
+        "description": [
+            "activities collection. represents what kinds of activities that can be performed on a place",
+            "its actual,planned  and delay related progress is stored in the lwpdetailsnestedsets collection"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the activity"
+            },
+            {
+                "name": "name",
+                "type": "String",
+                "description": "name of the activity"
+            }
+        ]
+    },
+    "lwpdetailsnestedsets": {
+        "description": [
+            "This collection stores the actual and planned progress of all the node types like activity, location, superlocation, entity, tree, project",
+            "It also stores the delay status of the node and the reasons for delay"
+        ],
+        "columns": [
+            {
+                "name": "_id",
+                "type": "ObjectId",
+                "description": "unique id for the lwpdetailsnestedsets"
+            },
+            {
+                "name": "type",
+                "type": "String",
+                "description": "represents node Type. eg: activity, location, superlocation, entity, tree, project"
+            },
+            {
+                "name": "nodeId",
+                "type": "ObjectId",
+                "description": "reference to the collections like activities, locations, superlocations, entities, trees, projects based on the type"
+            },
+            {
+                "name": "status",
+                "type": "String",
+                "description": "'DELAYED' if delayed, 'ON_TRACK' if on track"
+            },
+            {
+                "name": "delayReason",
+                "type": "Array<String>",
+                "description": "reasons for delay"
+            },
+            {
+                "name": "plannedStartDate",
+                "type": "Date",
+                "description": "planned start date"
+            },
+            {
+                "name": "plannedEndDate",
+                "type": "Date",
+                "description": "planned end date"
+            },
+            {
+                "name": "actualStartDate",
+                "type": "Date",
+                "description": "actual start date"
+            },
+            {
+                "name": "actualEndDate",
+                "type": "Date",
+                "description": "actual end date"
+            },
+            {
+                "name": "plannedPhysicalProgress",
+                "type": "Number",
+                "description": "planned physical progress"
+            },
+            {
+                "name": "actualPhysicalProgress",
+                "type": "Number",
+                "description": "actual physical progress"
+            },
+            {
+                "name": "actualFinancialProgress",
+                "type": "Number",
+                "description": "actual financial progress"
+            }
+        ]
+    }
+}
